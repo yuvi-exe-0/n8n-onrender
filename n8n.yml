@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: n8n
+    env: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        value: "admin"
+      - key: N8N_BASIC_AUTH_PASSWORD
+        value: "your-strong-password"
+      - key: N8N_ENCRYPTION_KEY
+        value: "your-32-char-random-key"
+      - key: N8N_PROTOCOL
+        value: "https"
+      - key: N8N_HOST
+        value: "n8n-yourapp.onrender.com"
+      - key: WEBHOOK_URL
+        value: "https://n8n-yourapp.onrender.com/"
+      - key: N8N_PORT
+        value: "5678"
+      - key: EXECUTIONS_PROCESS
+        value: "main"
